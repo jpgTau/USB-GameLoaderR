@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: USB GameLoaderR\n"
+"Report-Msgid-Bugs-To: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Theme-Title: GameLoaderR Aurora Inspired\n"
+"Image-Folder: GameLoaderR\n"
+"Last-Themer: USB GameLoaderR\n"
+"Theme-Team: USB GameLoaderR\n"
+"Theme-Version: 0.1.0\n"
+"Theme-Layout: 2\n"
+
+msgid "r=55 g=190 b=237 a=255 - carousel game name text color"
+msgstr "r=0 g=174 b=255 a=255"
+
+msgid "r=55 g=190 b=237 a=255 - hdd info color"
+msgstr "r=0 g=174 b=255 a=255"
+
+msgid "r=55 g=190 b=237 a=255 - game count color"
+msgstr "r=0 g=174 b=255 a=255"
+
+msgid "r=138 g=138 b=138 a=240 - clock color"
+msgstr "r=180 g=205 b=225 a=240"
+
+msgid "r=52 g=190 b=237 a=255 - banner icon highlite color"
+msgstr "r=0 g=174 b=255 a=255"
+
+msgid "r=55 g=190 b=237 a=255 - carousel game name text color"
+msgstr "r=0 g=174 b=255 a=255"
+
+msgid "r=0 g=0 b=0 a=255 - game browser list text color"
+msgstr "r=220 g=232 b=245 a=255"
+
+msgid "r=0 g=0 b=0 a=255 - game browser list text color over"
+msgstr "r=0 g=174 b=255 a=255"
+
+msgid "r=0 g=0 b=0 a=255 - settings text color"
+msgstr "r=220 g=232 b=245 a=255"
+
+msgid "r=0 g=0 b=0 a=255 - prompt windows button text color"
+msgstr "r=220 g=232 b=245 a=255"
