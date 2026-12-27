@@ -1,0 +1,78 @@
+diff --git a/source/GUI/gui_gamecarousel.cpp b/source/GUI/gui_gamecarousel.cpp
+--- a/source/GUI/gui_gamecarousel.cpp
++++ b/source/GUI/gui_gamecarousel.cpp
+@@ -28,6 +28,8 @@
+ #define SCALE	   0.8f
+ #define DEG_OFFSET  7
+ #define RADIUS	  780
++#define GAMELR_ROW_SPACING 88
++#define GAMELR_SIDE_SCALE 0.66f
++#define GAMELR_SELECTED_SCALE 0.92f
+ #define IN_SPEED	175
+ #define SHIFT_SPEED 75
+ #define SPEED_STEP  4
+@@ -40,6 +42,13 @@ static inline int OFFSETLIMIT(int Offset, int gameCnt)
+ 	return Offset % gameCnt;
+ }
+ #define GetGameIndex(pageEntry, listOffset, gameCnt) OFFSETLIMIT(listOffset+pageEntry, gameCnt)
++
++static inline void PositionGameLoaderRow(GuiButton *button, int index, int count)
++{
++	button->SetPosition((index - count / 2) * GAMELR_ROW_SPACING, 0);
++	button->SetScale(index == count / 2 ? GAMELR_SELECTED_SCALE : GAMELR_SIDE_SCALE);
++}
++
+ static GuiImageData *GameCarouselLoadCoverImage(void * Arg)
+ {
+ 	return LoadCoverImage((struct discHdr *) Arg, true, false);
+@@ -53,8 +62,8 @@ GuiGameCarousel::GuiGameCarousel(int w, int h, const char *themePath, int offset
+ {
+ 	width = w;
+ 	height = h;
+-	pagesize = (gameList.size() < 11) ? gameList.size() : 11;
+-	listOffset = (gameList.size() < 11) ? LIMIT(offset, 0, MAX(0, gameList.size()-1)) : LIMIT(offset, 0, MAX(0, gameList.size()-1))-2;
++	pagesize = (gameList.size() < 7) ? gameList.size() : 7;
++	listOffset = (gameList.size() < 7) ? LIMIT(offset, 0, MAX(0, gameList.size()-1)) : LIMIT(offset, 0, MAX(0, gameList.size()-1))-3;
+@@ -157,9 +166,9 @@ int GuiGameCarousel::getListOffset() const
+ {
+-	if(gameList.size() < 11)
++	if(gameList.size() < 7)
+ 		return listOffset;
+ 	else
+-		return (listOffset + 2) % gameList.size();
++		return (listOffset + 3) % gameList.size();
+ }
+@@ -191,13 +200,12 @@ void GuiGameCarousel::Refresh()
+ 		delete game[i];
+ 		game[i] = new GuiButton(122, 244);
+ 		game[i]->SetParent(this);
+ 		game[i]->SetAlignment(ALIGN_CENTER, ALIGN_MIDDLE);
+-		game[i]->SetPosition(0, 740);
++		PositionGameLoaderRow(game[i], i, pagesize);
+ 		game[i]->SetImage(coverImg[i]);
+-		game[i]->SetScale(SCALE);
+ 		game[i]->SetRumble(false);
+ 		game[i]->SetTrigger(trigA);
+ 		game[i]->SetSoundClick(btnSoundClick);
+ 		game[i]->SetClickable(true);
+-		game[i]->SetEffect(EFFECT_GOROUND, IN_SPEED, 90 - (pagesize - 2 * i - 1) * DEG_OFFSET / 2, RADIUS, 180, 1, 0, RADIUS);
+ 	}
+ }
+@@ -410,8 +418,7 @@ void GuiGameCarousel::Update(GuiTrigger * t)
+ 			{
+ 				game[i]->StopEffect();
+ 				game[i]->ResetState();
+-				game[i]->SetEffect(EFFECT_GOROUND, speed, DEG_OFFSET, RADIUS, 270 - (pagesize - 2 * i + 1) * DEG_OFFSET
+-						/ 2, 1, 0, RADIUS);
+-				game[i]->UpdateEffects(); // rotate one step for liquid scrolling
++				PositionGameLoaderRow(game[i], i, pagesize);
+ 			}
+@@ -446,8 +453,7 @@ void GuiGameCarousel::Update(GuiTrigger * t)
+ 			{
+ 				game[i]->StopEffect();
+ 				game[i]->ResetState();
+-				game[i]->SetEffect(EFFECT_GOROUND, speed, DEG_OFFSET, RADIUS, 270 - (pagesize - 2 * i - 3) * DEG_OFFSET
+-						/ 2, 1, 0, RADIUS);
+-				game[i]->UpdateEffects(); // rotate one step for liquid scrolling
++				PositionGameLoaderRow(game[i], i, pagesize);
+ 			}
