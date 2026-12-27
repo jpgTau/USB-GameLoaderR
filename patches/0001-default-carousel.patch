@@ -1,10 +1,7 @@
 diff --git a/source/settings/CSettings.cpp b/source/settings/CSettings.cpp
 --- a/source/settings/CSettings.cpp
 +++ b/source/settings/CSettings.cpp
-@@ -181,6 +181,7 @@ void CSettings::SetDefault()
- 	RememberLastGame = ON;
- 	sneekVideoPatch = OFF;
- 	NandEmuMode = OFF;
+@@ -184,2 +184,3 @@
+ 	GameDisplayType = DISP_CUSTOM; // Old style by default
 +	gameDisplay = CAROUSEL_MODE; // GameLoaderR starts in the cover carousel.
- 	NandEmuChanMode = EMUNAND_FULL;
- 	UseSystemFont = ON;
+ 	LoaderMode = MODE_WIIGAMES | MODE_GCGAMES | MODE_NANDCHANNELS;
