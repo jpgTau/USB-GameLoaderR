@@ -59,13 +59,13 @@ diff --git a/source/GUI/gui_gamecarousel.cpp b/source/GUI/gui_gamecarousel.cpp
 -		game[i]->SetEffect(EFFECT_GOROUND, IN_SPEED, 90 - (pagesize - 2 * i - 1) * DEG_OFFSET / 2, RADIUS, 180, 1, 0, RADIUS);
  	}
  }
-@@ -276,7 +285,7 @@ void GuiGameCarousel::Draw()
+@@ -276,1 +286,1 @@ void GuiGameCarousel::Draw()
 -	if (gameList.size() > 6)
 +	if (gameList.size() > 1)
-@@ -333,7 +342,7 @@ void GuiGameCarousel::Update(GuiTrigger * t)
+@@ -333,1 +343,1 @@ void GuiGameCarousel::Update(GuiTrigger * t)
 -	if (gameList.size() > 6)
 +	if (gameList.size() > 1)
-@@ -411,7 +420,5 @@ void GuiGameCarousel::Update(GuiTrigger * t)
+@@ -411,7 +421,5 @@ void GuiGameCarousel::Update(GuiTrigger * t)
  			{
  				game[i]->StopEffect();
  				game[i]->ResetState();
@@ -74,7 +74,7 @@ diff --git a/source/GUI/gui_gamecarousel.cpp b/source/GUI/gui_gamecarousel.cpp
 -				game[i]->UpdateEffects(); // rotate one step for liquid scrolling
 +				PositionGameLoaderRow(game[i], i, pagesize);
  			}
-@@ -447,7 +454,5 @@ void GuiGameCarousel::Update(GuiTrigger * t)
+@@ -447,7 +457,5 @@ void GuiGameCarousel::Update(GuiTrigger * t)
  			{
  				game[i]->StopEffect();
  				game[i]->ResetState();
