@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/build.yml"
       - "README.md"
+      - "Themes/**"
   pull_request:
     branches: ["main"]
     paths:
@@ -36,7 +37,9 @@ jobs:
 
       - name: Package build output
         run: |
-          mkdir -p package/apps/usbloader_gx
+          mkdir -p package/apps/usbloader_gx/GameLoaderR
+          cp Themes/GameLoaderR.them package/apps/usbloader_gx/GameLoaderR.them
+          cp Themes/GameLoaderR/README.txt package/apps/usbloader_gx/GameLoaderR/README.txt
           test -s upstream/boot.dol
           cp upstream/boot.dol package/apps/usbloader_gx/boot.dol
           if [ -f upstream/HBC/icon.png ]; then
@@ -50,7 +53,7 @@ jobs:
           fi
           printf 'Upstream commit: ' > package/BUILD-INFO.txt
           git -C upstream rev-parse HEAD >> package/BUILD-INFO.txt
-          printf 'Note: this is the upstream USB Loader GX baseline, not the completed custom GameLoaderR UI.\n' >> package/BUILD-INFO.txt
+          printf 'Note: includes the initial GameLoaderR theme preset; custom Aurora interface code is not complete.\n' >> package/BUILD-INFO.txt
 
       - name: Upload bootable DOL artifact
         uses: actions/upload-artifact@v4
