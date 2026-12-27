@@ -37,16 +37,21 @@ jobs:
       - name: Apply GameLoaderR source patches
         working-directory: upstream
         run: |
+          git apply --check ../patches/0001-default-carousel.patch
           git apply ../patches/0001-default-carousel.patch
+          git apply --check ../patches/0002-auto-cover-download.patch
           git apply ../patches/0002-auto-cover-download.patch
+          git apply --check ../patches/0003-usb-data-paths.patch
+          git apply ../patches/0003-usb-data-paths.patch
 
       - name: Compile
         working-directory: upstream
         run: make release -j2
 
-      - name: Package build output
+      - name: Package single-USB installation
         run: |
           mkdir -p package/apps/usbloader_gx/GameLoaderR
+          mkdir -p package/wbfs
           cp Themes/GameLoaderR.them package/apps/usbloader_gx/GameLoaderR.them
           cp Themes/GameLoaderR/README.txt package/apps/usbloader_gx/GameLoaderR/README.txt
           test -s upstream/boot.dol
@@ -57,12 +62,17 @@ jobs:
           if [ -f upstream/HBC/meta.xml ]; then
             cp upstream/HBC/meta.xml package/apps/usbloader_gx/meta.xml
           fi
-          if [ -f upstream/boot.elf ]; then
-            cp upstream/boot.elf package/boot.elf
-          fi
+          cat > package/USB-SETUP.txt <<'EOF'
+          SINGLE USB LAYOUT
+          Copy the apps/usbloader_gx folder to the USB device.
+          Keep your own game backups in the wbfs folder at the root of that same USB device.
+          GameLoaderR stores settings, cover images, themes and cache beside its app when launched from USB.
+          The wbfs folder is an empty destination folder; game files are not included.
+          EOF
           printf 'Upstream commit: ' > package/BUILD-INFO.txt
           git -C upstream rev-parse HEAD >> package/BUILD-INFO.txt
-          printf 'Note: includes the initial GameLoaderR theme preset and automatic 3D-cover download when network is available; custom Aurora interface code is not complete.\n' >> package/BUILD-INFO.txt
+          printf 'GameLoaderR patches: default carousel, automatic cover download, USB-local data paths.\n' >> package/BUILD-INFO.txt
+          printf 'Note: full custom Aurora interface is still under development and this artifact requires Wii testing.\n' >> package/BUILD-INFO.txt
 
       - name: Upload bootable DOL artifact
         uses: actions/upload-artifact@v4
