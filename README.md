@@ -2,11 +2,12 @@
 
 A Wii homebrew launcher project based on [USB Loader GX](https://github.com/wiidev/usbloadergx), with the long-term goal of an Aurora-inspired library interface.
 
-> **Development status: early prototype.** The repository now contains an initial blue/dark GameLoaderR theme preset and a build workflow that packages it beside the upstream loader. This is not yet the finished Aurora-style interface or a fully tested Wii release. A successful build only confirms that the current source compiles.
+> **Development status: early prototype.** The build now applies one GameLoaderR source change: fresh settings start in the upstream cover-carousel view. It also packages the initial blue/dark theme preset. This is not yet the finished Aurora-style interface or a fully tested Wii release. A successful build only confirms that the patched source compiles.
 
 ## Current scope
 
 - Build the pinned upstream USB Loader GX `enhanced` source using the official devkitPro devkitPPC container.
+- Apply a source patch that makes the existing cover carousel the first-run default.
 - Package the initial `GameLoaderR.them` theme preset with the loader.
 - Publish `boot.dol` (and `boot.elf` when produced) as workflow artifacts.
 - Keep project changes separate from upstream until the custom interface and storage behavior are implemented and tested.
@@ -26,7 +27,7 @@ The intended target is a single USB flash drive. The Wii NAND is not suitable fo
 
 ## Planned work (not implemented yet)
 
-- Aurora-inspired horizontal cover carousel and selected-game detail view.
+- Replace the upstream curved carousel with the intended Aurora-inspired horizontal cover row and selected-game detail view.
 - Wii Remote navigation and accessible focus states.
 - Library scanning and sorting.
 - USB-only configuration and artwork handling, subject to filesystem and upstream constraints.
