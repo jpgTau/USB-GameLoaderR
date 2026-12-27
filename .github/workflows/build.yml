@@ -43,6 +43,8 @@ jobs:
           git apply ../patches/0002-auto-cover-download.patch
           git apply --check ../patches/0003-usb-data-paths.patch
           git apply ../patches/0003-usb-data-paths.patch
+          git apply --check ../patches/0004-horizontal-cover-row.patch
+          git apply ../patches/0004-horizontal-cover-row.patch
 
       - name: Compile
         working-directory: upstream
@@ -71,7 +73,7 @@ jobs:
           EOF
           printf 'Upstream commit: ' > package/BUILD-INFO.txt
           git -C upstream rev-parse HEAD >> package/BUILD-INFO.txt
-          printf 'GameLoaderR patches: default carousel, automatic cover download, USB-local data paths.\n' >> package/BUILD-INFO.txt
+          printf 'GameLoaderR patches: default carousel, automatic cover download, USB-local data paths, horizontal cover row.\n' >> package/BUILD-INFO.txt
           printf 'Note: full custom Aurora interface is still under development and this artifact requires Wii testing.\n' >> package/BUILD-INFO.txt
 
       - name: Upload bootable DOL artifact
