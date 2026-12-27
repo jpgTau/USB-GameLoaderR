@@ -32,6 +32,10 @@ jobs:
       - name: Configure Git safe directory
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE/upstream"
 
+      - name: Apply GameLoaderR source patch
+        working-directory: upstream
+        run: git apply ../patches/0001-default-carousel.patch
+
       - name: Compile
         working-directory: upstream
         run: make release -j2
