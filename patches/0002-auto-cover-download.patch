@@ -38,7 +38,7 @@ diff --git a/source/network/ImageDownloader.cpp b/source/network/ImageDownloader
  	if (!silent)
  	{
  		choice = CheckboxPrompt::Show(tr( "Cover Download" ), 0, tr( "3D Covers" ), tr( "Flat Covers" ), tr("Full Covers"), tr( "Disc Artwork" ), tr( "Custom Banners" ), 0, 0x1F); // ask for download choice
-@@ -61,7 +61,8 @@
+@@ -61,4 +61,5 @@
  	if(MissingImagesCount == 0)
  	{
 -		WindowPrompt(tr( "No files missing!" ), 0, tr("OK"));
@@ -46,7 +46,7 @@ diff --git a/source/network/ImageDownloader.cpp b/source/network/ImageDownloader
 +			WindowPrompt(tr( "No files missing!" ), 0, tr("OK"));
  		return;
  	}
-@@ -90,13 +91,16 @@
+@@ -90,8 +91,8 @@
 -	if(MissingImagesCount == 0)
 -		WindowPrompt(tr("Download finished"), tr("All images downloaded successfully."), tr( "OK" ));
 -	else
