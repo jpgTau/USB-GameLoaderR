@@ -15,6 +15,7 @@ on:
       - ".github/workflows/build.yml"
       - "README.md"
       - "Themes/**"
+      - "patches/**"
 
 permissions:
   contents: read
@@ -33,9 +34,11 @@ jobs:
       - name: Configure Git safe directory
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE/upstream"
 
-      - name: Apply GameLoaderR source patch
+      - name: Apply GameLoaderR source patches
         working-directory: upstream
-        run: git apply ../patches/0001-default-carousel.patch
+        run: |
+          git apply ../patches/0001-default-carousel.patch
+          git apply ../patches/0002-auto-cover-download.patch
 
       - name: Compile
         working-directory: upstream
@@ -59,7 +62,7 @@ jobs:
           fi
           printf 'Upstream commit: ' > package/BUILD-INFO.txt
           git -C upstream rev-parse HEAD >> package/BUILD-INFO.txt
-          printf 'Note: includes the initial GameLoaderR theme preset; custom Aurora interface code is not complete.\n' >> package/BUILD-INFO.txt
+          printf 'Note: includes the initial GameLoaderR theme preset and automatic 3D-cover download when network is available; custom Aurora interface code is not complete.\n' >> package/BUILD-INFO.txt
 
       - name: Upload bootable DOL artifact
         uses: actions/upload-artifact@v4
