@@ -1,0 +1,12 @@
+diff --git a/source/StartUpProcess.cpp b/source/StartUpProcess.cpp
+--- a/source/StartUpProcess.cpp
++++ b/source/StartUpProcess.cpp
+@@ -266,6 +266,11 @@ int StartUpProcess::Run(int argc, char *argv[])
+ 	else if (strncmp(argv[0], "/title/00000001/", 16) == 0)
+ 		isBadBoot = true;
+ 
++	// Rebuild default data paths after detecting the launch device so covers,
++	// themes, caches and other loader data follow the USB installation.
++	Settings.SetDefault();
++
+ 	int quickGameBoot = ParseArguments(argc, argv);
