@@ -37,14 +37,14 @@ jobs:
       - name: Apply GameLoaderR source patches
         working-directory: upstream
         run: |
-          git apply --check ../patches/0001-default-carousel.patch
-          git apply ../patches/0001-default-carousel.patch
-          git apply --check ../patches/0002-auto-cover-download.patch
-          git apply ../patches/0002-auto-cover-download.patch
-          git apply --check ../patches/0003-usb-data-paths.patch
-          git apply ../patches/0003-usb-data-paths.patch
-          git apply --check ../patches/0004-horizontal-cover-row.patch
-          git apply ../patches/0004-horizontal-cover-row.patch
+          git apply --recount --check ../patches/0001-default-carousel.patch
+          git apply --recount ../patches/0001-default-carousel.patch
+          git apply --recount --check ../patches/0002-auto-cover-download.patch
+          git apply --recount ../patches/0002-auto-cover-download.patch
+          git apply --recount --check ../patches/0003-usb-data-paths.patch
+          git apply --recount ../patches/0003-usb-data-paths.patch
+          git apply --recount --check ../patches/0004-horizontal-cover-row.patch
+          git apply --recount ../patches/0004-horizontal-cover-row.patch
 
       - name: Compile
         working-directory: upstream
