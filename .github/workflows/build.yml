@@ -1,0 +1,64 @@
+name: Build USB GameLoaderR
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/build.yml"
+      - "README.md"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/build.yml"
+      - "README.md"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compile upstream USB Loader GX baseline
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitppc:20250527
+    steps:
+      - name: Check out GameLoaderR build configuration
+        uses: actions/checkout@v4
+
+      - name: Fetch upstream source
+        run: |
+          git clone --depth 1 --branch enhanced https://github.com/wiidev/usbloadergx.git upstream
+          git -C upstream rev-parse HEAD
+
+      - name: Configure Git safe directory
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE/upstream"
+
+      - name: Compile
+        working-directory: upstream
+        run: make release -j2
+
+      - name: Package build output
+        run: |
+          mkdir -p package/apps/usbloader_gx
+          test -s upstream/boot.dol
+          cp upstream/boot.dol package/apps/usbloader_gx/boot.dol
+          if [ -f upstream/HBC/icon.png ]; then
+            cp upstream/HBC/icon.png package/apps/usbloader_gx/icon.png
+          fi
+          if [ -f upstream/HBC/meta.xml ]; then
+            cp upstream/HBC/meta.xml package/apps/usbloader_gx/meta.xml
+          fi
+          if [ -f upstream/boot.elf ]; then
+            cp upstream/boot.elf package/boot.elf
+          fi
+          printf 'Upstream commit: ' > package/BUILD-INFO.txt
+          git -C upstream rev-parse HEAD >> package/BUILD-INFO.txt
+          printf 'Note: this is the upstream USB Loader GX baseline, not the completed custom GameLoaderR UI.\n' >> package/BUILD-INFO.txt
+
+      - name: Upload bootable DOL artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: USB-GameLoaderR-build
+          path: package/
+          if-no-files-found: error
+          retention-days: 14
