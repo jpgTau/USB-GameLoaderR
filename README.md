@@ -2,13 +2,14 @@
 
 A Wii homebrew launcher project based on [USB Loader GX](https://github.com/wiidev/usbloadergx), with the long-term goal of an Aurora-inspired library interface.
 
-> **Development status: bootstrap / build pipeline only.** This repository does not yet contain the GameLoaderR interface or a completed fork of USB Loader GX. The current workflow builds the upstream `enhanced` branch as a reproducible starting point and publishes its build output as a GitHub Actions artifact. A successful build is not evidence that the planned GameLoaderR features are implemented.
+> **Development status: early prototype.** The repository now contains an initial blue/dark GameLoaderR theme preset and a build workflow that packages it beside the upstream loader. This is not yet the finished Aurora-style interface or a fully tested Wii release. A successful build only confirms that the current source compiles.
 
 ## Current scope
 
-- Build the upstream USB Loader GX `enhanced` source using the official devkitPro devkitPPC container.
+- Build the pinned upstream USB Loader GX `enhanced` source using the official devkitPro devkitPPC container.
+- Package the initial `GameLoaderR.them` theme preset with the loader.
 - Publish `boot.dol` (and `boot.elf` when produced) as workflow artifacts.
-- Keep the project changes separate from upstream until the custom interface and storage behavior are implemented and tested.
+- Keep project changes separate from upstream until the custom interface and storage behavior are implemented and tested.
 
 ## Build
 
