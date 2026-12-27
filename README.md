@@ -1,43 +1,54 @@
 # USB GameLoaderR
 
-A Wii homebrew launcher project based on [USB Loader GX](https://github.com/wiidev/usbloadergx), with the long-term goal of an Aurora-inspired library interface.
+A Wii homebrew loader based on [USB Loader GX](https://github.com/wiidev/usbloadergx), customized toward an Aurora-inspired game library.
 
-> **Development status: early prototype.** The build now applies one GameLoaderR source change: fresh settings start in the upstream cover-carousel view. It also packages the initial blue/dark theme preset. This is not yet the finished Aurora-style interface or a fully tested Wii release. A successful build only confirms that the patched source compiles.
+> **Status: beta candidate — experimental.** The project now includes a horizontal cover strip, USB-local loader data paths, and a quiet automatic cover-download attempt. It still needs a successful full build and testing on real Wii hardware. Do not treat it as a stable release yet.
 
-## Current scope
+## Implemented in this beta candidate
 
-- Build the pinned upstream USB Loader GX `enhanced` source using the official devkitPro devkitPPC container.
-- Apply a source patch that makes the existing cover carousel the first-run default.
-- Package the initial `GameLoaderR.them` theme preset with the loader.
-- Publish `boot.dol` (and `boot.elf` when produced) as workflow artifacts.
-- Keep project changes separate from upstream until the custom interface and storage behavior are implemented and tested.
+- Starts in the upstream cover-carousel view, modified into a horizontal row of up to seven covers.
+- Enlarges the center cover and reduces the size of neighboring covers.
+- Keeps the existing upstream game selection and launch flow.
+- Attempts to download missing 3D covers once when automatic networking is enabled and the network is available.
+- Rebuilds default configuration, cover, theme and cache paths after detecting the USB launch location.
+- Packages the loader and a wbfs destination folder for a single-USB layout.
 
-## Build
+## Single-USB layout
 
-1. Open the **Actions** tab.
-2. Select **Build USB GameLoaderR**.
-3. Choose **Run workflow**.
-4. When the run finishes, open it and download the artifact named `USB-GameLoaderR-build`.
+The package is structured to be copied to one supported USB device:
 
-The first run may take a while because it downloads the upstream source and compiles it.
+```text
+USB:/
+├── apps/
+│   └── usbloader_gx/
+│       ├── boot.dol
+│       ├── icon.png
+│       ├── meta.xml
+│       └── GameLoaderR.them
+└── wbfs/
+```
 
-## Storage design target
+The wbfs directory in the package is only an empty destination folder. No game images are included. The USB device must have enough free capacity for the content stored on it. An 8 GB device will not normally hold ten full Wii games.
 
-The intended target is a single USB flash drive. The Wii NAND is not suitable for storing full game images; it is limited system storage. The future loader should read supported game files from the connected USB drive and, where the upstream code allows it, keep its own configuration and artwork on that same drive. The drive must remain connected while using content stored on it.
+When launched from the USB app path, the loader's configuration, covers, theme and cache are intended to live beside the app. The Wii NAND is not used as game storage.
 
-## Planned work (not implemented yet)
+## Build and beta package
 
-- Replace the upstream curved carousel with the intended Aurora-inspired horizontal cover row and selected-game detail view.
-- Wii Remote navigation and accessible focus states.
-- Library scanning and sorting.
-- USB-only configuration and artwork handling, subject to filesystem and upstream constraints.
-- Safe handling of supported personal game backups and WBFS metadata.
-- Real Wii hardware testing, including USB compatibility and recovery behavior.
+1. Open the repository's Actions tab.
+2. Select Build USB GameLoaderR.
+3. Choose Run workflow.
+4. After a successful run, download USB-GameLoaderR-build.
+
+The artifact is a homebrew app package, not a complete Wii setup and not a bundle of game files. A successful compile confirms source compatibility only; it does not prove that every USB device, cover download, or UI interaction works on a physical Wii.
+
+## Known limitations
+
+- The UI is a first horizontal-strip pass, not a pixel-perfect Aurora recreation.
+- The selected-game information panel, animated transitions, and polished settings screens are not complete.
+- Cover downloading depends on a working network connection and the availability of artwork for each game.
+- The new horizontal layout and USB data-path changes require hardware testing.
+- Game library scanning, supported backup formats, settings persistence, sorting, favorites and categories are inherited from USB Loader GX; behavior can vary with device and filesystem.
 
 ## Upstream and attribution
 
-USB GameLoaderR is based on the open-source [USB Loader GX](https://github.com/wiidev/usbloadergx) project. The build workflow currently checks out the upstream `enhanced` branch at build time. Review the upstream repository's license and notices before distributing modified binaries or source. This repository is not affiliated with or endorsed by the upstream maintainers.
-
-## Contributing
-
-Please keep changes small and document which features are implemented, which are experimental, and which still require testing on real Wii hardware.
+USB GameLoaderR is based on [USB Loader GX](https://github.com/wiidev/usbloadergx). The upstream source is included as a pinned Git submodule revision and modified during the build by the patches in patches/. Preserve upstream copyright and license notices when modifying or redistributing the project. This project is not affiliated with or endorsed by the upstream maintainers.
