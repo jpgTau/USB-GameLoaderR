@@ -1,0 +1,60 @@
+diff --git a/source/menu/GameBrowseMenu.cpp b/source/menu/GameBrowseMenu.cpp
+--- a/source/menu/GameBrowseMenu.cpp
++++ b/source/menu/GameBrowseMenu.cpp
+@@ -42,6 +42,7 @@
+ 
+ struct discHdr *dvdheader = NULL;
+ bool allowUsedSpaceTxtUpdate = false;
++static bool autoCoverDownloadAttempted = false;
+ 
+ GameBrowseMenu::GameBrowseMenu()
+ 	: GuiWindow(screenwidth, screenheight)
+@@ -1135,6 +1136,16 @@
+ int GameBrowseMenu::MainLoop()
+ {
++	if (!autoCoverDownloadAttempted && Settings.autonetwork == ON)
++	{
++		autoCoverDownloadAttempted = true;
++		if (!IsNetworkInit())
++			Initialize_Network(1);
++		if (IsNetworkInit() && ImageDownloader::DownloadImages(true))
++		{
++			gameList.FilterList();
++			ReloadBrowser();
++		}
++	}
++
+ 	UpdateClock();
+ 	CheckDiscSlotUpdate();
+ 
+diff --git a/source/network/ImageDownloader.cpp b/source/network/ImageDownloader.cpp
+--- a/source/network/ImageDownloader.cpp
++++ b/source/network/ImageDownloader.cpp
+@@ -39,7 +39,7 @@
+ bool ImageDownloader::DownloadImages(bool silent)
+ {
+-	int choice = CheckedBox1 | CheckedBox2 | CheckedBox3 | CheckedBox4 | CheckedBox5;
++	int choice = silent ? CheckedBox1 : (CheckedBox1 | CheckedBox2 | CheckedBox3 | CheckedBox4 | CheckedBox5);
+ 	if (!silent)
+ 	{
+ 		choice = CheckboxPrompt::Show(tr( "Cover Download" ), 0, tr( "3D Covers" ), tr( "Flat Covers" ), tr("Full Covers"), tr( "Disc Artwork" ), tr( "Custom Banners" ), 0, 0x1F); // ask for download choice
+@@ -61,7 +61,8 @@
+ 	if(MissingImagesCount == 0)
+ 	{
+-		WindowPrompt(tr( "No files missing!" ), 0, tr("OK"));
++		if (!silent)
++			WindowPrompt(tr( "No files missing!" ), 0, tr("OK"));
+ 		return;
+ 	}
+@@ -90,13 +91,16 @@
+-	if(MissingImagesCount == 0)
+-		WindowPrompt(tr("Download finished"), tr("All images downloaded successfully."), tr( "OK" ));
+-	else
++	if (!silent && MissingImagesCount == 0)
++		WindowPrompt(tr("Download finished"), tr("All images downloaded successfully."), tr( "OK" ));
++	else if (!silent)
+ 	{
+ 		int res = WindowPrompt(tr( "Download finished" ), fmt(tr("%i files not found on the server!"), MissingImagesCount), tr("Save List"), tr( "OK" ));
+ 		if(res)
+ 			CreateCSVLog();
+ 	}
