@@ -18,17 +18,14 @@ permissions:
 
 jobs:
   build:
-    name: Compile upstream USB Loader GX baseline
+    name: Compile USB GameLoaderR source baseline
     runs-on: ubuntu-latest
     container: devkitpro/devkitppc:20250527
     steps:
       - name: Check out GameLoaderR build configuration
         uses: actions/checkout@v4
-
-      - name: Fetch upstream source
-        run: |
-          git clone --depth 1 --branch enhanced https://github.com/wiidev/usbloadergx.git upstream
-          git -C upstream rev-parse HEAD
+        with:
+          submodules: recursive
 
       - name: Configure Git safe directory
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE/upstream"
